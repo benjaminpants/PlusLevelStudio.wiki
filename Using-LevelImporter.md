@@ -1,8 +1,8 @@
 LevelImporter is a class from the Level Loader mod that lets you load in bpl and rbpl files.
 
-You can read a BPL file through calling the static method BaldiLevel.Read(BinaryReader reader). Make sure when creating the BinaryReader you remember to close it to avoid issues.
+You can read a BPL file through calling the static method `BaldiLevel.Read(BinaryReader reader)`. Make sure when creating the BinaryReader you remember to close it to avoid issues.
 
-You can read an RBPL file through calling the static method BaldiRoomAsset.Read(BinaryReader).
+You can read an RBPL file through calling the static method `BaldiRoomAsset.Read(BinaryReader)`.
 
 ## CreateSceneObject(BaldiLevel level)
 Creates a SceneObject from the specified BaldiLevel.
