@@ -1,5 +1,7 @@
 # What are these IDs?
-The IDs listed here are the internal loader ids. They are useful to know for lua scripts. Modded items assuming they have editor support also get their own id. "unknown" is also an id that may get returned when doing lua scripting, typically when an appropriate entry for something cannot be found.
+The IDs listed here are the internal loader ids. They are useful to know for lua scripts. Modded items assuming they have editor support also get their own id, but you may have to check the source code to find that out.(Or tool localization as typically the tools have the item id in their localization keys.)
+
+"unknown" is also an id that may get returned when doing lua scripting, typically when an appropriate entry for something cannot be found.
 
 # Item IDs
 * none
