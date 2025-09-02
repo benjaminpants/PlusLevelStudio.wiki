@@ -1,0 +1,63 @@
+# What are these IDs?
+The IDs listed here are the internal loader ids. They are useful to know for lua scripts. Modded items assuming they have editor support also get their own id. "unknown" is also an id that may get returned when doing lua scripting, typically when an appropriate entry for something cannot be found.
+
+# Item IDs
+* none
+* quarter
+* keys
+* zesty
+* whistle
+* teleporter
+* dietbsoda
+* bsoda
+* boots
+* clock
+* dirtychalk
+* grapple
+* nosquee
+* nametag
+* tape
+* scissors
+* apple
+* swinglock
+* portalposter
+* banana
+* points25
+* points50
+* points100
+* buspass
+* inviselixer
+* reachextend
+* shapekey_circle
+* shapekey_square
+* shapekey_triangle
+* shapekey_weird
+* shapekey_star
+* shapekey_heart
+
+# NPC IDs
+* baldi
+* principal
+* sweep
+* playtime
+* chalkface
+* bully
+* beans
+* prize
+* crafters
+* pomp
+* test
+* cloudy
+* reflex
+
+# Random Event IDs
+* fog
+* testprocedure
+* flood
+* party
+* brokenruler
+* gravitychaos
+* mysteryroom
+* timeout
+* studentshuffle
+* balderdash
