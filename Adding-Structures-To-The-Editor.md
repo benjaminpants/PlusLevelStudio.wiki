@@ -22,7 +22,7 @@ For the above sub locations, the prefab still must be assigned. For buttons and 
 
 Second, you must set up the visuals. You can use `AddStructureGenericVisual(string key, GameObject obj)` for this, or add GameObjects to LevelStudioPlugin.Instance.genericStructureDisplays directly.
 
-Finally, to actually tell the editor the type you wish to use for your structure, you must add it to the LevelStudioPlugin.Instance.tructureTypes dictionary
+Finally, to actually tell the editor the type you wish to use for your structure, you must add it to the LevelStudioPlugin.Instance.structureTypes dictionary
 
 ## Tips
 Avoid changing how your structure handles StructureData unless absolutely necessary, as changing it will break old (compiled) levels.
