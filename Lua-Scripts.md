@@ -76,6 +76,7 @@ Global Functions:
 * Vector3(x,y,z) - Creates a new Vector3 with the specified x, y, and z coordinates.
 * IntVector2(x,z) - Creates a new IntVector2 with the specified x and z coordinates.
 * Color(r,g,b) - Creates a new Color with the specified r, g, and b values. (0-255)
+* RandomDecimalNumber(min, max) - Generates a random decimal number between min and max, unlike math.random which can only generate integers.
 
 # Self Functions And Variables
 You may have seen the "self" variable being used. This refers to BB+'s game manager, which is what your script is managing. You cannot add custom variables to self. (You can define variables in the global scope/outside a function if you want custom variables)
