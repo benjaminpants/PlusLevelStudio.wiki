@@ -414,9 +414,13 @@ Functions:
 * GetLights()
 * GetRandomEntitySafeCell()
 * IsHall()
+* GetZone()
 
 ## GetCells()
 Returns all cells belonging to this room.
+
+## GetZone()
+Returns the zone this room was assigned in the editor, with 0 being no zone.
 
 ## GetEntitySafeCells()
 Returns all entity safe cells belonging to this room.
