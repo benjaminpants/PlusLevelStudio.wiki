@@ -19,6 +19,7 @@ Below is the list of tools for various different types in the editor. Constructi
 * ObjectToolNoRotation
 * PosterTool
 * RoomTool
+* OnlyOneRoomTool
 * WindowTool
 
 
