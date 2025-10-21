@@ -63,3 +63,12 @@ The IDs listed here are the internal loader ids. They are useful to know for lua
 * timeout
 * studentshuffle
 * balderdash
+
+# Rule Break IDs
+* Running
+* Lockers
+* Escaping
+* AfterHours
+* Drinking
+* Faculty
+* Bullying
