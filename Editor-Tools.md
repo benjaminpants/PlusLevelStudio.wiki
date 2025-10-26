@@ -21,7 +21,7 @@ Below is the list of tools for various different types in the editor. Constructi
 * RoomTool
 * OnlyOneRoomTool
 * WindowTool
-
+* TileBasedObjectTool
 
 # BulkObjectTool and BulkObjectRandomizedTool
 
