@@ -55,6 +55,9 @@ Adding activities to the editor can be done through the `AddActivityVisual(strin
 ## Structures
 Refer to the dedicated structures page.
 
+## Tile Based Objects
+Tile Based Objects are seldom used in BB+. However the editor supports them non-the-less. To create the visual, you can use `AddTileBasedObjectVisual(string key, GameObject obj)` method in EditorInterface. You may need to manually add or adjust the hitboxes.
+
 # Adding tools
 Now that you have created all the appropriate prefabs and managers, it is time to add the appropriate tools to the editor so that these objects can be placed into levels.
 
