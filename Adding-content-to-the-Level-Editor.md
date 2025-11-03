@@ -9,7 +9,7 @@ Note that when adding stuff to the editor, the key **must** be the same as the o
 # Adding Content
 
 ## Rooms
-Rooms in the editor do not need much configuration outside of their default textures. You can add an action that gets called when the default textures are being defined through `EditorLevelData.AddDefaultTextureAction(Action<Dictionary<string, TextureContainer>> action)`.
+Rooms in the editor do not need much configuration outside of their default textures. You can add their default textures through the `LevelStudioPlugin.Instance.defaultRoomTextures` dictionary.
 
 A TextureContainer contains the ids for floor, wall, and ceiling textures, and the dictionary passed through the action is the default textures dictionary.
 
