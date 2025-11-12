@@ -13,7 +13,7 @@ Rooms in the editor do not need much configuration outside of their default text
 
 A TextureContainer contains the ids for floor, wall, and ceiling textures, and the dictionary passed through the action is the default textures dictionary.
 
-Optionally, you can use ``EditorInterface.AddRoomVisualManager<T>(string forType) where T : EditorRoomVisualManager`` to add a room visual manager. Note that at the moment these are limited in what they can do, and it is perfectly okay for your room to not display in editor exactly as it does in game. This is primarily for if your room type sp
+Optionally, you can use ``EditorInterface.AddRoomVisualManager<T>(string forType) where T : EditorRoomVisualManager`` to add a room visual manager. Note that at the moment these are limited in what they can do, and it is perfectly okay for your room to not display in editor exactly as it does in game. This is primarily for if your room type really needs it. (For instance, Outside areas use it to make sure the lighting looks right)
 
 ## Doors
 Adding doors to the editor is done through `AddDoor<T>(string key, DoorIngameStatus ingameState, Material mask, Material[] sideMaterials = null) where T : DoorDisplay` method in EditorInterface, where T is a DoorDisplay type. This method creates a basic double sided quad prefab with the appropriate offset and the specified materials.
