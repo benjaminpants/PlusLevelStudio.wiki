@@ -72,3 +72,10 @@ The IDs listed here are the internal loader ids. They are useful to know for lua
 * Drinking
 * Faculty
 * Bullying
+
+# Pack Type IDs
+* Normal
+* Twin
+* Bonus
+* Fresh
+* Sticky
