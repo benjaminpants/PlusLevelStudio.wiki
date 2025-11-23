@@ -27,6 +27,7 @@ The IDs listed here are the internal loader ids. They are useful to know for lua
 * points25
 * points50
 * points100
+* points250
 * buspass
 * inviselixer
 * reachextend
