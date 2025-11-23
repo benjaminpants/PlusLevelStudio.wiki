@@ -47,6 +47,7 @@ This is called when the player has collected all notebooks. For most challenges,
 * AngerBaldi(value)
 * AllNPCsSpawned()
 * OnItemUse(itemId, slot)
+* GiveRandomSticker(packTypeId, total)
 
 ## NotebookCollected(notebookPosition)
 This is called whenever a notebook gets collected.
@@ -66,6 +67,9 @@ BB+ only spawns NPCs if the player isn't too close. This function is called when
 
 ## OnItemUse(itemId, slot)
 Called when the player attempts to use an item. The return value determines if the item can be used. Returning true allows the item to be used while returning false prevents it from being used.
+
+## OnGiveRandomSticker(packTypeId, total)
+Called when the game attempts to give the player a random sticker of the specified pack type. (Refer to the cheat sheet). Total is the amount of stickers that are being given. Does not get called when self:GiveRandomSticker is called. Returning false cancels the default behavior, which can be used to alter the sticker given or amount of stickers using self:GiveRandomSticker.
 
 # Global Functions And Variables
 
@@ -137,6 +141,12 @@ This forcefully ends the game, showing the Baldi jumpscare animation.
 
 ## ForceWin(text)
 This causes the level to be instantly completed with the specified text. If text is not passed in, the default win message is used.
+
+## GiveRandomSticker(packTypeId, total)
+Give a number of stickers determined by total, from the specified sticker pack (packTypeId, refer to cheat sheet).
+
+## SpawnItemPickup(position, itemId)
+Spawns an item with itemId at the specified Vector3 position. Does not work correctly with sticker packs.
 
 ## notebookAngerVal
 This variable is the amount that Baldi will get angry by when you collect a notebook. If you collect a notebook before Baldi is spawned, this value will get changed.
@@ -254,7 +264,7 @@ The player's current inventory size. Setting this calls SetSlotCount.
 The player's current amount of YTPs. Setting this will show the YTP incrementing/decrementing animation.
 
 ## moveSpeedMultiplier
-This variable is a multiplier to the player's movement speed, higher values make the NPC faster while lower values make the player slower.
+This variable is a multiplier to the player's movement speed, higher values make the player faster while lower values make the player slower.
 
 ## stamina
 This variable is the player's current stamina.
@@ -311,10 +321,18 @@ Functions:
 * RemoveItemOfID(itemId)
 * RemoveItem(slot)
 * MakeGuilty(ruleBreak, time)
+* GetGuilt()
 * Squish(time)
 * Unsquish()
 * IsHidden()
 * GetForward()
+* AddStickerToInventory(stickerId, animation)
+* GetInventoryStickers()
+* GetActiveStickers()
+* GetInventorySticker(slot)
+* GetActiveSticker(slot)
+* GetStickerValue(stickerId)
+* ApplySticker(slot, stickerId)
 
 ## SetItem(itemId, slot)
 This forcefully sets the item in the specified slot to be the item with the specified id.
@@ -350,7 +368,10 @@ Removes the first item found if it has the matching ID.
 Removes the item at the specified slot.
 
 ## MakeGuilty(ruleBreak, time)
-Makes the player guilty of violating the specified rule for the specified time. Refer to the cheatsheet for valid vanilla rule breaks.
+Makes the player guilty of violating the specified rule for the specified time. Refer to the cheat sheet for valid vanilla rule breaks.
+
+## GetGuilt()
+Returns the player's current guilt. Refer to the cheat sheet for vanilla rule breaks.
 
 ## Squish(time)
 Squishes the player for the specified amount of time.
@@ -364,6 +385,27 @@ Returns true if the player is hidden.
 ## GetForward()
 Returns the player's forward vector.
 
+## AddStickerToInventory(stickerId, animation)
+Adds the specified sticker into the player's sticker inventory. animation is a bool that determines if the sticker opening animation plays.
+
+## GetInventoryStickers()
+Returns an array of the sticker ids in the player's inventory
+
+## GetActiveStickers()
+Returns an array of the sticker ids that are active.
+
+## GetInventorySticker(slot)
+Returns the sticker at that slot in the sticker inventory
+
+## GetActiveSticker(slot)
+Returns the sticker at that slot in the active stickers list.
+
+## GetStickerValue(stickerId)
+Returns the amount of the sticker with the specified id the player has active.
+
+## ApplySticker(slot, stickerId)
+Sets the active slot to contain a sticker of the specified sticker id.
+
 # Cell Functions and Variables
 Cells, or also commonly referred to as tiles, are something you are probably already familiar with.
 
@@ -376,6 +418,8 @@ Functions:
 * GetLight()
 * GetRoom()
 * SetLight(color, strength)
+* PressAllButtons()
+* RespawnItem(itemId)
 
 ## GetLight()
 Returns the light for the cell, if it exists. Otherwise, returns nil.
@@ -385,6 +429,13 @@ Returns the room for the cell.
 
 ## SetLight(color, strength)
 Creates or modifies the light at the cell, then returns the newly added or modified light. Can return nil.
+
+## PressAllButtons()
+Finds all buttons/levers/valves placed on that cell and attempts to press them.
+
+## RespawnItem(itemId)
+Selects a random item respawn point (a place where an item was or a Potential Item Spawn placed in the editor) and spawns the item of itemId there.
+If the room had a sticker pack in it, it is advised to avoid using this method.
 
 ## Light Functions and Variables
 A light lights up an area, determined by strength, with the color.
@@ -407,6 +458,7 @@ Variables:
 * category - The category this room is (Class, Faculty, Office, Special, etc) as a string. Cannot be set.
 * mapColor - The color of this room on the map. Changing this will update the map accordingly.
 * powered - The rooms power state. If the room is powered off, then the activity will be as well. Can be changed.
+* name - The name of the room, can be set in the editor. Can be changed.
 
 Functions:
 * GetCells()
@@ -415,6 +467,9 @@ Functions:
 * GetRandomEntitySafeCell()
 * IsHall()
 * GetZone()
+* LockAllDoors()
+* UnlockAllDoors()
+* LockAllDoorsTimed(time)
 
 ## GetCells()
 Returns all cells belonging to this room.
@@ -433,6 +488,15 @@ Returns a random entity safe cell that belongs to this room, defaulting to the f
 
 ## IsHall()
 Returns if this room is a hall.
+
+## LockAllDoors()
+Locks all doors connected to this room.
+
+## UnlockAllDoors()
+Unlocks all doors connected to this room.
+
+## LockAllDoorsTimed(time)
+Locks all doors connected to this room for the specified amount of time in seconds.
 
 ## IntVector2 Functions and Variables
 An IntVector2 is used to represent a cell position. They can be added and subtracted from other IntVector2s.
