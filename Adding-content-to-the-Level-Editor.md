@@ -44,7 +44,7 @@ Note that depending on your object, you may wish to further tweak it to display 
 * `AddObjectVisualWithMeshCollider(string key, GameObject obj, bool convex)`
 
 ## Items
-Items don't need any special setup. See the section in this page about tools.
+Items may need to be added to the `LevelStudioPlugin.Instance.selectableShopItems` list, otherwise they don't need any special setup. See the section in this page about tools.
 
 ## NPCs
 Adding NPCs to the editor can be done through the `AddNPCVisual(string key, NPC npc)` method in EditorInterface. You usually don't need to do further adjustments. (At the moment.)
@@ -57,6 +57,9 @@ Refer to the dedicated structures page.
 
 ## Tile Based Objects
 Tile Based Objects are seldom used in BB+. However the editor supports them non-the-less. To create the visual, you can use `AddTileBasedObjectVisual(string key, GameObject obj)` method in EditorInterface. You may need to manually add or adjust the hitboxes.
+
+## Stickers
+Stickers have to be added to the `LevelStudioPlugin.Instance.selectableStickers` list and need a corresponding sprite in `LevelStudioPlugin.Instance.stickerSprites`
 
 # Adding tools
 Now that you have created all the appropriate prefabs and managers, it is time to add the appropriate tools to the editor so that these objects can be placed into levels.
