@@ -80,3 +80,24 @@ The IDs listed here are the internal loader ids. They are useful to know for lua
 * Bonus
 * Fresh
 * Sticky
+
+# Sticker IDS
+* nothing
+* lingering_hiding
+* baldi_praise
+* stamina
+* elevator
+* time_extension
+* stealth
+* inventory_slot
+* silence
+* reach
+* map_range
+* door_stop
+* ytp_multiplier
+* baldi_countdown
+* gluestick
+* distance_bonus
+* sticker_bonus
+* exploration_bonus
+* time_bonus
