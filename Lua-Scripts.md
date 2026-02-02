@@ -148,6 +148,9 @@ Give a number of stickers determined by total, from the specified sticker pack (
 ## SpawnItemPickup(position, itemId)
 Spawns an item with itemId at the specified Vector3 position. Does not work correctly with sticker packs.
 
+## PlaySoundObject(soundObjectName)
+Plays the specified vanilla SoundObject globally.
+
 ## notebookAngerVal
 This variable is the amount that Baldi will get angry by when you collect a notebook. If you collect a notebook before Baldi is spawned, this value will get changed.
 
