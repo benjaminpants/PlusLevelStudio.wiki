@@ -422,7 +422,6 @@ Functions:
 * GetRoom()
 * SetLight(color, strength)
 * PressAllButtons()
-* RespawnItem(itemId)
 
 ## GetLight()
 Returns the light for the cell, if it exists. Otherwise, returns nil.
@@ -435,10 +434,6 @@ Creates or modifies the light at the cell, then returns the newly added or modif
 
 ## PressAllButtons()
 Finds all buttons/levers/valves placed on that cell and attempts to press them.
-
-## RespawnItem(itemId)
-Selects a random item respawn point (a place where an item was or a Potential Item Spawn placed in the editor) and spawns the item of itemId there.
-If the room had a sticker pack in it, it is advised to avoid using this method.
 
 ## Light Functions and Variables
 A light lights up an area, determined by strength, with the color.
@@ -473,6 +468,7 @@ Functions:
 * LockAllDoors()
 * UnlockAllDoors()
 * LockAllDoorsTimed(time)
+* RespawnItem(itemId)
 
 ## GetCells()
 Returns all cells belonging to this room.
@@ -500,6 +496,10 @@ Unlocks all doors connected to this room.
 
 ## LockAllDoorsTimed(time)
 Locks all doors connected to this room for the specified amount of time in seconds.
+
+## RespawnItem(itemId)
+Selects a random item respawn point (a place where an item was or a Potential Item Spawn placed in the editor) and spawns the item of itemId there.
+If the room had a sticker pack in it, it is advised to avoid using this method.
 
 ## IntVector2 Functions and Variables
 An IntVector2 is used to represent a cell position. They can be added and subtracted from other IntVector2s.
