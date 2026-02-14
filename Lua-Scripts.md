@@ -48,6 +48,7 @@ This is called when the player has collected all notebooks. For most challenges,
 * AllNPCsSpawned()
 * OnItemUse(itemId, slot)
 * GiveRandomSticker(packTypeId, total)
+* OnLevelCompleted()
 
 ## NotebookCollected(notebookPosition)
 This is called whenever a notebook gets collected.
@@ -70,6 +71,9 @@ Called when the player attempts to use an item. The return value determines if t
 
 ## OnGiveRandomSticker(packTypeId, total)
 Called when the game attempts to give the player a random sticker of the specified pack type. (Refer to the cheat sheet). Total is the amount of stickers that are being given. Does not get called when self:GiveRandomSticker is called. Returning false cancels the default behavior, which can be used to alter the sticker given or amount of stickers using self:GiveRandomSticker.
+
+## OnLevelCompleted()
+Called when the level is about to be completed, returning a string will change the ending message.
 
 # Global Functions And Variables
 
