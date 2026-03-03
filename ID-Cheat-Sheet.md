@@ -101,3 +101,12 @@ The IDs listed here are the internal loader ids. They are useful to know for lua
 * sticker_bonus
 * exploration_bonus
 * time_bonus
+
+# Elevator states
+* WaitingForPlayerExit
+* Closed
+* Open
+* OpenForExit
+* OutOfOrder
+* NoPower
+* FinishingLevel
