@@ -49,6 +49,10 @@ This is called when the player has collected all notebooks. For most challenges,
 * OnItemUse(itemId, slot)
 * GiveRandomSticker(packTypeId, total)
 * OnLevelCompleted()
+* NoiseMade(position, value)
+* BaldiSlapped(baldi)
+* OnActivityProgress(room)
+* ActivityCompleted(correct, room)
 
 ## NotebookCollected(notebookPosition)
 This is called whenever a notebook gets collected.
@@ -74,6 +78,18 @@ Called when the game attempts to give the player a random sticker of the specifi
 
 ## OnLevelCompleted()
 Called when the level is about to be completed, returning a string will change the ending message.
+
+## NoiseMade(position, value)
+Called whenever a noise is made. position is a Vector3, and value is the noise value.
+
+## BaldiSlapped(baldi)
+Called whenever Baldi slaps. baldi is the Baldi that slapped.
+
+## OnActivityProgress(room)
+Called whenever progress is made on an activity. room is the room with the activity.
+
+## OnActivityCompletion(correct, room)
+Called when an activity is completed. correct is whether or not it was done correctly, room is the room with the activity.
 
 # Global Functions And Variables
 
@@ -112,6 +128,7 @@ Returns the current Player timescale.
 
 ## OpenExits(doEscape)
 This opens all the exits, making completing the level possible. If doEscape is true, the standard exit sequence will play out. If it is false, all exits can be entered like in the tutorial.
+Sets escapeSequenceActive to true.
 
 ## GetRandomEntitySafeCell()
 This returns a random cell that is safe for entites to be on.
@@ -173,6 +190,12 @@ This variable is the current environment timescale modifier. (not the current en
 ## playerTimeScaleMod
 This variable is the current player timescale modifier. (not the current player timescale) Changing this value will speed up or slow down the speed of the player.
 
+## escapeSequenceActive
+This variable determines if the escape sequence is active. In this context, it means whether or not elevators should start going Out Of Order. Automatically set to true when OpenExits is called.
+
+## elevatorManager
+Refers to the elevator manager. Refer to it's dedicated section.
+
 # NPC Functions and Variables
 
 NPC Functions:
@@ -228,6 +251,7 @@ Baldi shares all the functions and variables with NPCs. But he also has the addi
 * AddAnger(amount)
 * SetAnger(amount)
 * Praise(time)
+* Slap()
 
 ## AddAnger(amount)
 This increases Baldi's anger by the specified amount. This does not call AngerBaldi.
@@ -237,6 +261,9 @@ This sets Baldi's anger to the specified amount. This does not call AngerBaldi.
 
 ## Praise
 This makes Baldi congratulate/praise the player for the specified amount of time.
+
+## Slap()
+Forces Baldi to slap his ruler.
 
 # Player Functions And Variables
 The player refers to well, the player. Items are referenced by id, which is the id of the item in the level loader. Slot indexes start with 1 being the first slot, 2 being the second slot, etc.
@@ -461,6 +488,8 @@ Variables:
 * mapColor - The color of this room on the map. Changing this will update the map accordingly.
 * powered - The rooms power state. If the room is powered off, then the activity will be as well. Can be changed.
 * name - The name of the room, can be set in the editor. Can be changed.
+* hasActivity - True if this room has an activity/notebook. Cannot be set.
+* activityCompleted - True if this room has an activity/notebook and the activity is currently complete. Cannot be set.
 
 Functions:
 * GetCells()
@@ -473,6 +502,7 @@ Functions:
 * UnlockAllDoors()
 * LockAllDoorsTimed(time)
 * RespawnItem(itemId)
+* RespawnActivity()
 
 ## GetCells()
 Returns all cells belonging to this room.
@@ -505,14 +535,72 @@ Locks all doors connected to this room for the specified amount of time in secon
 Selects a random item respawn point (a place where an item was or a Potential Item Spawn placed in the editor) and spawns the item of itemId there.
 If the room had a sticker pack in it, it is advised to avoid using this method.
 
-## IntVector2 Functions and Variables
+## RespawnActivity()
+Instantly causes the activity to become available again, increasing the notebook count by one.
+
+# ElevatorManager Functions and Variables
+The ElevatorManager is what manages almost everything regarding elevators and their current state.
+
+Variables:
+This object has no variables
+
+Functions:
+* SetIntendedElevatorState(elevator, state)
+* GetIntendedElevatorState(elevator)
+* SetTotalOutOfOrderElevators(total)
+* SetAllElevators(state)
+* GetElevators()
+
+## SetIntendedElevatorState(elevator, state)
+Sets the intended state of the Elevator. Refer to the id cheat sheet for the state.
+
+## GetIntendedElevatorState(elevator)
+Gets the intended state of the Elevator.
+
+## SetTotalOutOfOrderElevators(total)
+Sets the amount of out of order elevators required. escapeSequenceActive must be true for this to work correctly.
+
+## SetAllElevators(state)
+Sets the state of all elevators to the passed in state. Refer to the id cheat sheet for the state.
+
+## GetElevators()
+Returns all elevators this ElevatorManager controls.
+
+# Elevator Functions and Variables
+The elevator is an elevator/exit. It's state can be changed and gotten.
+
+Variables:
+* cell
+* state
+* powered
+* gateIsOpen
+
+## cell
+The cell this elevator is on. Cannot be set.
+
+## state
+The state this elevator is currently at. May not match ElevatorManager.GetIntendedElevatorState, refer to the id cheat sheet. Setting calls SetState
+
+## powered
+Whether or not this elevator is powered. Cannot be set.
+
+## gateIsOpen
+Whether or not the gate for this elevator is currently open. Cannot be set.
+
+Functions:
+* SetState(state)
+
+## SetState(state)
+Sets the state of this elevator. Refer to the id cheat sheet.
+
+# IntVector2 Functions and Variables
 An IntVector2 is used to represent a cell position. They can be added and subtracted from other IntVector2s.
 
 Variables:
 * x - The x position. Cannot be set.
 * z - The z position. Cannot be set.
 
-## Vector3 Functions and Variables
+# Vector3 Functions and Variables
 A Vector3 is usually used to represent a position. They can be added and subtracted from other Vector3s.
 
 Variables:
@@ -526,14 +614,7 @@ Functions:
 ## DistanceFrom(other)
 This returns the distance from the Vector3 to "other".
 
-## IntVector2 Functions and Variables
-An IntVector2 is used to represent a cell position. They can be added and subtracted from other IntVector2s.
-
-Variables:
-* x - The x position. Cannot be set.
-* z - The z position. Cannot be set.
-
-## Color Functions and Variables
+# Color Functions and Variables
 A Color represents a well, color.
 
 Variables:
