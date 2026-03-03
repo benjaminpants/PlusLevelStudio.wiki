@@ -88,7 +88,7 @@ Called whenever Baldi slaps. baldi is the Baldi that slapped.
 ## OnActivityProgress(room)
 Called whenever progress is made on an activity. room is the room with the activity.
 
-## OnActivityCompletion(correct, room)
+## OnActivityCompletion(room, correct)
 Called when an activity is completed. correct is whether or not it was done correctly, room is the room with the activity.
 
 # Global Functions And Variables
