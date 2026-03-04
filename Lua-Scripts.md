@@ -52,7 +52,7 @@ This is called when the player has collected all notebooks. For most challenges,
 * NoiseMade(position, value)
 * BaldiSlapped(baldi)
 * OnActivityProgress(room)
-* ActivityCompleted(room, correct)
+* OnActivityCompletion(room, correct)
 
 ## NotebookCollected(notebookPosition)
 This is called whenever a notebook gets collected.
