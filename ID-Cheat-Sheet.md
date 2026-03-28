@@ -37,6 +37,16 @@ The IDs listed here are the internal loader ids. They are useful to know for lua
 * shapekey_weird
 * shapekey_star
 * shapekey_heart
+* lost_item0
+* lost_item1
+* lost_item2
+* lost_item3
+* lost_item4
+* lost_item5
+* lost_item6
+* lost_item7
+* lost_item8
+* lost_item9
 
 # NPC IDs
 * baldi
