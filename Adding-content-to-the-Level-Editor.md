@@ -24,7 +24,9 @@ If it's DoorIngameStatus.AlwaysDoor, it will always be compiled to a door, being
 
 If it's DoorIngameStatus.AlwaysObject, it will always be compiled to a tile based object, which does not get assigned to any rooms .doors lists.
 
-And finally, if it's DoorIngameStatus.Smart, it will be compiled to a door if it's connected to a non-hall room, otherwise it'll be a tile based object. Note that if you use this mode, you must add your door to both LevelLoaderPlugin.Instance.doorPrefabs and LevelLoaderPlugin.Instance.tileBasedObjectPrefabs
+If it's DoorIngameStatus.Smart, it will be compiled to a door if it's connected to a non-hall room, otherwise it'll be a tile based object. Note that if you use this mode, you must add your door to both LevelLoaderPlugin.Instance.doorPrefabs and LevelLoaderPlugin.Instance.tileBasedObjectPrefabs
+
+And finally if it's DoorIngameStatus.AlwaysDoorNoSmart, it will always be assigned as a door, but won't be automatically moved to be inside of the room. Used only by the event spawner curtains.
 
 ## Windows
 Adding windows to the editor is done through the `AddWindow<T>(string key, Material mask, Material[] sideMaterials = null) where T : DoorDisplay` method in EditorInterface. This method creates a basic double sided quad prefab with the appropiate offset and specified materials.
