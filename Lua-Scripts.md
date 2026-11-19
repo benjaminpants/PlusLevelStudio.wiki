@@ -139,6 +139,12 @@ Position can be either a Vector3 or an IntVector2. This gets the cell at the cor
 ## GetAllRooms()
 Returns a table of all the rooms in the map.
 
+## GetAllRoomsIncludingMainHall()
+Returns a table of all rooms in the map including the main hall
+
+## GetMainHall()
+Returns the main hall room.
+
 ## GetAllLights()
 Returns a table of all lights on the map.
 
